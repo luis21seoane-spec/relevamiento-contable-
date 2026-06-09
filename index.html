@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relevamiento contable — Estación de servicio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#15201e;--ink-soft:#3a4a47;--petrol:#0c5d52;--petrol-deep:#0a3f38;--amber:#d9882a;--bone:#f7f4ee;--paper:#fff;--line:#d8d2c6;--line-strong:#b9b1a1;--wa:#1fae54;--wa-deep:#128c3e;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bone);line-height:1.55;font-size:16px;}
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px 40px;}
+  .masthead{background:var(--petrol-deep);color:#eef3f1;margin:0 -18px;padding:34px 18px 28px;}
+  .masthead .inner{max-width:680px;margin:0 auto;text-align:center;}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 11px;}
+  h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(23px,6vw,33px);line-height:1.08;letter-spacing:-.015em;margin:0 0 12px;color:#fff;}
+  .lede{font-size:15px;color:#cdd9d5;margin:0 auto;max-width:46ch;}
+  .time{display:inline-block;margin-top:16px;background:var(--amber);color:#2a1c08;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.04em;padding:7px 13px;border-radius:6px;}
+  .infobox{background:#fff;border:1px solid var(--line-strong);border-left:4px solid var(--petrol);border-radius:0 10px 10px 0;padding:16px 18px;margin-top:26px;}
+  .infobox h3{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--petrol);margin:0 0 9px;}
+  .infobox ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft);}
+  .infobox li{margin-bottom:5px;}
+  .infobox li b{color:var(--ink);}
+  section{margin-top:30px;}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:16px;}
+  .sec-num{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--petrol);}
+  .sec-head h2{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em;margin:0;}
+  .q{margin-bottom:18px;}
+  .q .qt{display:block;font-weight:600;font-size:15px;margin-bottom:8px;color:var(--ink);}
+  input[type=text],textarea{width:100%;font-family:'Inter',sans-serif;font-size:16px;color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;padding:11px 12px;background:#fff;}
+  textarea{min-height:58px;resize:vertical;}
+  input:focus,textarea:focus{outline:2px solid var(--petrol);outline-offset:0;border-color:var(--petrol);}
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink-soft);padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;}
+  .opt input[type=radio],.opt input[type=checkbox]{width:19px;height:19px;accent-color:var(--petrol);flex-shrink:0;}
+  .opts.row{flex-direction:row;flex-wrap:wrap;}
+  .opts.row .opt{flex:1;min-width:110px;justify-content:center;}
+  .opt.write{align-items:center;}
+  .opt.write span{color:var(--ink);font-weight:600;flex-shrink:0;}
+  .opt.write input[type=text]{flex:1;border:none;border-bottom:1.5px solid var(--line-strong);border-radius:0;padding:4px 2px;font-size:15px;background:transparent;}
+  .opt.write input[type=text]:focus{outline:none;border-bottom-color:var(--petrol);}
+  .ahead{background:#fff;border:1px solid var(--line-strong);border-radius:12px;padding:18px;}
+  .ahead .lead-q{font-size:15px;color:var(--ink);font-weight:600;margin:0 0 13px;}
+  .sendbar{margin-top:30px;background:#fff;border:1px solid var(--line-strong);border-radius:12px;padding:20px;text-align:center;}
+  .sendbar p{margin:0 0 14px;font-size:14px;color:var(--ink-soft);}
+  .wabtn{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;border:none;font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;padding:15px 26px;border-radius:10px;cursor:pointer;box-shadow:0 2px 0 var(--wa-deep);width:100%;justify-content:center;}
+  .wabtn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--wa-deep);}
+  .wabtn svg{width:21px;height:21px;fill:#fff;}
+  .sendto{margin-top:11px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:13px;font-size:11px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;text-align:center;}
+  @media print{.sendbar{display:none;}body{background:#fff;}.masthead{background:var(--petrol-deep)!important;}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+</style>
+</head>
+<body>
+<div class="masthead"><div class="inner">
+  <p class="kicker">ITB Studio · Relevamiento contable</p>
+  <h1>¿Cómo recibís hoy la información de la estación?</h1>
+  <p class="lede">Unas pocas preguntas para entender cómo trabajás hoy la contabilidad de la estación. No hay respuestas correctas ni incorrectas: queremos retratar el proceso real.</p>
+  <span class="time">Completarlo te lleva menos de 5 minutos</span>
+</div></div>
+
+<div class="wrap">
+
+  <div class="infobox">
+    <h3>Datos técnicos ya confirmados — no necesitás completarlos</h3>
+    <ul>
+      <li>POS de la estación: <b>Verifone Ruby2 / Sapphire</b></li>
+      <li>El POS y <b>Petrosoft CStoreOffice</b> están conectados por una caja Direct Connect (envío automático de ventas a la nube)</li>
+      <li>Versión de software del POS: <b>Base 49 o superior</b></li>
+    </ul>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Vos</h2></div>
+    <div class="q"><span class="qt">¿Qué función cumplís en la estación?</span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="rol" class="collect-radio" data-q="Función / rol" value="Manager"> Manager</label>
+        <label class="opt"><input type="radio" name="rol" class="collect-radio" data-q="Función / rol" value="Administrador/a"> Administrador/a</label>
+        <label class="opt"><input type="radio" name="rol" class="collect-radio" data-q="Función / rol" value="Cajera"> Cajera</label>
+        <label class="opt"><input type="radio" name="rol" class="collect-radio" data-q="Función / rol" value="Bookkeeper / Contable"> Bookkeeper / Contable</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Función / rol" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+    <div class="q"><span class="qt">Tu nombre</span><input type="text" class="collect" data-q="Nombre"></div>
+    <div class="q"><span class="qt">¿Con qué frecuencia procesás la contabilidad de la estación?</span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="freq" class="collect-radio" data-q="Frecuencia con que procesa la contabilidad" value="Cada 2-3 meses"> Cada 2 o 3 meses</label>
+        <label class="opt"><input type="radio" name="freq" class="collect-radio" data-q="Frecuencia con que procesa la contabilidad" value="Mensual"> Una vez al mes</label>
+        <label class="opt"><input type="radio" name="freq" class="collect-radio" data-q="Frecuencia con que procesa la contabilidad" value="Semanal"> Cada semana</label>
+        <label class="opt"><input type="radio" name="freq" class="collect-radio" data-q="Frecuencia con que procesa la contabilidad" value="Diaria"> Todos los días</label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Cómo conseguís los datos</h2></div>
+    <div class="q"><span class="qt">¿Cómo recibís la información hoy? (marcá lo que aplique)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo recibe la información" value="Voy a la estación a buscarla"> Voy a la estación a buscarla</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo recibe la información" value="Me entregan papeles"> Me entregan papeles / un sobre</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo recibe la información" value="Me llega por email"> Me llega por email</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo recibe la información" value="Entro a un sistema online"> Entro a un sistema online</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Cómo recibe la información" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+    <div class="q"><span class="qt">¿Qué papeles manejás hoy? (marcá lo que uses)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Papeles que maneja" value="Tickets/cierres del POS"> Tickets o cierres diarios del POS</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Papeles que maneja" value="Planillas de sueldos"> Planillas de sueldos / personal</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Papeles que maneja" value="Facturas de compras"> Facturas / boletas de compras</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Papeles que maneja" value="Copias de cheques"> Copias de cheques</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Papeles que maneja" value="Comprobantes de tarjetas"> Comprobantes de tarjetas</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Papeles que maneja" value="Estados del banco en papel"> Estados del banco en papel</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Papeles que maneja" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+    <div class="q"><span class="qt">¿A cuáles de estos sistemas tenés usuario propio hoy?</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Sistemas a los que tiene acceso" value="Petrosoft CStoreOffice"> Petrosoft CStoreOffice</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Sistemas a los que tiene acceso" value="Banca online"> Banca online del banco</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Sistemas a los que tiene acceso" value="QuickBooks u otro contable"> Software contable (QuickBooks u otro)</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Sistemas a los que tiene acceso" value="Ninguno"> Ninguno de estos</label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Ingresos</h2></div>
+    <div class="q"><span class="qt">¿Qué usás para saber cuánto vendió la estación cada día? (marcá lo que aplique)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Qué usa para la venta diaria" value="Cierre o ticket del POS"> El cierre o ticket del POS</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Qué usa para la venta diaria" value="Reporte de CStoreOffice (Daily Sales Summary)"> Un reporte de CStoreOffice (Daily Sales Summary)</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Qué usa para la venta diaria" value="Planilla que arma el manager"> Una planilla que arma el manager</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Qué usa para la venta diaria" value="Resumen por email o WhatsApp"> Un resumen que me pasan por email o WhatsApp</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Qué usa para la venta diaria" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+    <div class="q"><span class="qt">¿Separás la venta por forma de pago (efectivo y tarjeta)?</span>
+      <div class="opts row">
+        <label class="opt"><input type="radio" name="tender" class="collect-radio" data-q="Separa venta por forma de pago" value="Sí"> Sí</label>
+        <label class="opt"><input type="radio" name="tender" class="collect-radio" data-q="Separa venta por forma de pago" value="A veces"> A veces</label>
+        <label class="opt"><input type="radio" name="tender" class="collect-radio" data-q="Separa venta por forma de pago" value="No"> No</label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Egresos</h2></div>
+    <div class="q"><span class="qt">¿De dónde sacás las compras de insumos y mercadería? (marcá lo que aplique)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="De dónde toma las compras" value="Facturas o boletas en papel"> Facturas o boletas en papel</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="De dónde toma las compras" value="Facturas cargadas en CStoreOffice"> Facturas cargadas en CStoreOffice</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="De dónde toma las compras" value="Me las pasa el manager"> Me las pasa el manager</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="De dónde toma las compras" value="Movimientos del banco"> De los movimientos del banco</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="De dónde toma las compras" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+    <div class="q"><span class="qt">¿Cómo registrás los sueldos y pagos al personal? (marcá lo que aplique)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo registra los sueldos" value="Planilla en papel"> Una planilla en papel</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo registra los sueldos" value="Módulo Payroll de CStoreOffice"> El módulo Payroll de CStoreOffice</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo registra los sueldos" value="Planilla de Excel propia"> Una planilla de Excel mía</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo registra los sueldos" value="Me lo informa el manager"> Me lo informa el manager</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Cómo registra los sueldos" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+    <div class="q"><span class="qt">¿Cómo sabés a qué corresponde cada pago? (marcá lo que uses)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo identifica cada pago" value="Copia física del cheque"> Copia física del cheque</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo identifica cada pago" value="Cruce con la factura"> Lo cruzo con la factura del proveedor</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Cómo identifica cada pago" value="Descripción del movimiento bancario"> Por la descripción del movimiento del banco</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Cómo identifica cada pago" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Para cerrar</h2></div>
+    <div class="q"><span class="qt">¿Contra qué controlás que las ventas estén bien? (marcá lo que aplique)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Contra qué concilia las ventas" value="Efectivo depositado en el banco"> Contra el efectivo depositado en el banco</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Contra qué concilia las ventas" value="Cierres del POS"> Contra los cierres del POS</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Contra qué concilia las ventas" value="Resumen del procesador de tarjetas"> Contra el resumen del procesador de tarjetas</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Contra qué concilia las ventas" value="No hago conciliación formal"> No hago una conciliación formal</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Contra qué concilia las ventas" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+    <div class="q"><span class="qt">¿Qué dato es el más difícil o lento de conseguir? (marcá lo que aplique)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Dato más difícil de conseguir" value="Las ventas con tarjeta"> Las ventas con tarjeta</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Dato más difícil de conseguir" value="El efectivo realmente depositado"> El efectivo realmente depositado</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Dato más difícil de conseguir" value="Las facturas de compras"> Las facturas de compras</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Dato más difícil de conseguir" value="Los datos de lotería"> Los datos de lotería</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Dato más difícil de conseguir" value="Los sueldos"> Los sueldos</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Dato más difícil de conseguir" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+    <div class="q"><span class="qt">Si hoy viajás a la estación, ¿qué te obliga a ir en persona? (marcá lo que aplique)</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Qué la obliga a viajar a la estación" value="A buscar los papeles y tickets"> A buscar los papeles y tickets</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Qué la obliga a viajar a la estación" value="No tengo acceso a los sistemas online"> No tengo acceso a los sistemas online</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Qué la obliga a viajar a la estación" value="Para juntar las facturas"> Para juntar las facturas</label>
+        <label class="opt"><input type="checkbox" class="collect-check" data-q="Qué la obliga a viajar a la estación" value="Por costumbre, siempre se hizo así"> Por costumbre, siempre se hizo así</label>
+        <div class="opt write"><span>Otro:</span><input type="text" class="collect-other" data-q="Qué la obliga a viajar a la estación" placeholder="escribilo acá"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Tu tiempo</h2></div>
+    <div class="ahead">
+      <p class="lead-q">¿Cuánto de tu tiempo se va hoy en juntar la información, antes de poder procesarla?</p>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="tiempo" class="collect-radio" data-q="Cuánto tiempo se va en juntar la información" value="La mayor parte de mi tiempo"> La mayor parte de mi tiempo</label>
+        <label class="opt"><input type="radio" name="tiempo" class="collect-radio" data-q="Cuánto tiempo se va en juntar la información" value="Más o menos la mitad"> Más o menos la mitad</label>
+        <label class="opt"><input type="radio" name="tiempo" class="collect-radio" data-q="Cuánto tiempo se va en juntar la información" value="Una parte chica"> Una parte chica</label>
+        <label class="opt"><input type="radio" name="tiempo" class="collect-radio" data-q="Cuánto tiempo se va en juntar la información" value="Casi nada"> Casi nada</label>
+      </div>
+      <div class="q" style="margin-top:14px;margin-bottom:0"><span class="qt">¿Qué es lo que más tiempo te lleva juntar? (opcional)</span><input type="text" class="collect" data-q="Qué le lleva más tiempo juntar"></div>
+    </div>
+  </section>
+
+  <div class="sendbar">
+    <p>Cuando termines, tocá el botón y se abre WhatsApp con tus respuestas listas para enviar.</p>
+    <button class="wabtn" onclick="sendWA()">
+      <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.519 5.26l-.999 3.648 3.469-.907zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      Enviar respuestas por WhatsApp
+    </button>
+    <p class="sendto">Se envían a · +1 305 720 3014</p>
+  </div>
+
+  <footer>ITB Studio · Relevamiento contable — estación de servicio</footer>
+</div>
+
+<script>
+  function otherText(q){
+    var t = '';
+    document.querySelectorAll('.collect-other').forEach(function(o){
+      if(o.dataset.q === q && o.value.trim()) t = o.value.trim();
+    });
+    return t;
+  }
+  function buildMessage(){
+    var parts = ["*Relevamiento contable — Estación de servicio*", "", ""];
+    var doneRadio = {}, doneCheck = {};
+    var els = document.querySelectorAll('.collect, .collect-radio, .collect-check');
+    els.forEach(function(el){
+      if(el.classList.contains('collect')){
+        var v = (el.value||'').trim();
+        parts.push('*' + el.dataset.q + ':* ' + (v || '—'));
+      } else if(el.classList.contains('collect-radio')){
+        if(doneRadio[el.name]) return;
+        doneRadio[el.name] = true;
+        var q = el.dataset.q;
+        var sel = document.querySelector('input[name="' + el.name + '"]:checked');
+        var ans = sel ? sel.value : '';
+        var ot = otherText(q);
+        if(ot) ans = ans ? (ans + ' / Otro: ' + ot) : ('Otro: ' + ot);
+        parts.push('*' + q + ':* ' + (ans || '—'));
+      } else {
+        var qc = el.dataset.q;
+        if(doneCheck[qc]) return;
+        doneCheck[qc] = true;
+        var checked = [];
+        document.querySelectorAll('.collect-check').forEach(function(c){
+          if(c.dataset.q === qc && c.checked) checked.push(c.value);
+        });
+        var otc = otherText(qc);
+        if(otc) checked.push('Otro: ' + otc);
+        parts.push('*' + qc + ':* ' + (checked.length ? checked.join(', ') : '—'));
+      }
+    });
+    return parts.join('\n');
+  }
+  function sendWA(){
+    var msg = buildMessage();
+    window.open('https://wa.me/13057203014?text=' + encodeURIComponent(msg), '_blank');
+  }
+</script>
+</body>
+</html>
